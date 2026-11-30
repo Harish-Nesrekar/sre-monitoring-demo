@@ -1,5 +1,5 @@
-const statusElement = document.getElementById("status");
-const checkButton = document.getElementById("checkButton");
+const statusElement = typeof document !== "undefined" ? document.getElementById("status") : null;
+const checkButton = typeof document !== "undefined" ? document.getElementById("checkButton") : null;
 
 function getApplicationHealth() {
     return "Healthy";
@@ -8,10 +8,20 @@ function getApplicationHealth() {
 function checkApplication() {
     const result = getApplicationHealth();
 
-    statusElement.textContent = result;
+    if (statusElement) {
+        statusElement.textContent = result;
+    }
 }
 
-checkButton.addEventListener("click", checkApplication);
+if (checkButton) {
+    checkButton.addEventListener("click", checkApplication);
+}
 
 // Automatically check when the page loads.
-checkApplication();
+if (typeof document !== "undefined") {
+    checkApplication();
+}
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { getApplicationHealth, checkApplication };
+}
