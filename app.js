@@ -1,9 +1,11 @@
 const statusElement = document.getElementById("status");
 const checkButton = document.getElementById("checkButton");
 
+function getApplicationHealth() {
+    return "Healthy";
+}
+
 function checkApplication() {
-    // INTENTIONAL BUG:
-    // The application calls an undefined function.
     const result = getApplicationHealth();
 
     statusElement.textContent = result;
