@@ -1,15 +1,27 @@
-const statusElement = document.getElementById("status");
-const checkButton = document.getElementById("checkButton");
+const statusElement = typeof document !== "undefined" ? document.getElementById("status") : null;
+const checkButton = typeof document !== "undefined" ? document.getElementById("checkButton") : null;
 
-function checkApplication() {
-    // INTENTIONAL BUG:
-    // The application calls an undefined function.
-    const result = getApplicationHealth();
-
-    statusElement.textContent = result;
+function getApplicationHealth() {
+    return "Healthy";
 }
 
-checkButton.addEventListener("click", checkApplication);
+function checkApplication() {
+    const result = getApplicationHealth();
+
+    if (statusElement) {
+        statusElement.textContent = result;
+    }
+}
+
+if (checkButton) {
+    checkButton.addEventListener("click", checkApplication);
+}
 
 // Automatically check when the page loads.
-checkApplication();
+if (typeof document !== "undefined") {
+    checkApplication();
+}
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { getApplicationHealth, checkApplication };
+}
