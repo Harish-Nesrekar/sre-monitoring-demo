@@ -2,9 +2,9 @@ const statusElement = document.getElementById("status");
 const checkButton = document.getElementById("checkButton");
 
 function checkApplication() {
-    // INTENTIONAL BUG:
-    // The application calls an undefined function.
-    const result = getApplicationHealth();
+    // Controlled AI SRE test defect:
+    // loadServiceHealth is intentionally undefined.
+    const result = loadServiceHealth();
 
     statusElement.textContent = result;
 }
