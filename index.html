@@ -1,36 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRE Monitoring Demo</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header>
-        <h1>SRE Monitoring Demo</h1>
-        <p>Application monitored by AI SRE Agent</p>
-    </header>
+<h2>Application Status</h2>
 
-    <main>
-        <section class="card">
-            <h2>Application Status</h2>
-            <p id="status">Checking application...</p>
-            <button id="checkButton">Check Status</button>
-        </section>
+<p>
+    Status:
+    <span id="status">Checking...</span>
+</p>
 
-        <section class="card">
-            <h2>Service Information</h2>
-            <p>Service: sre-monitoring-demo</p>
-            <p>Environment: Production Demo</p>
-            <p>Monitoring: Enabled</p>
-        </section>
-    </main>
+<p id="statusMessage">Checking application health...</p>
 
-    <footer>
-        AI SRE Agent - Automated Incident Detection Demo
-    </footer>
+<p>
+    Last checked:
+    <span id="lastChecked">Not checked yet</span>
+</p>
 
-    <script src="app.js"></script>
-</body>
-</html>
+<button id="checkButton">Check Status</button>
